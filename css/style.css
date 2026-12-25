@@ -55,8 +55,7 @@ section{position:relative;z-index:2}
 @keyframes f2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,-26px) scale(.92)}}
 
 .hero-grid{display:grid;grid-template-columns:1.1fr .72fr;gap:50px;align-items:center;width:100%}
-.kick{font-size:14px;letter-spacing:.4px;color:var(--text-3);margin-bottom:26px;display:flex;align-items:center;gap:12px}
-.kick::before{content:"";width:38px;height:1px;background:var(--text-3)}
+.kick{font-size:14px;letter-spacing:.4px;color:var(--text-3);margin-bottom:26px}
 h1.title{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,100px);line-height:1.04;letter-spacing:-.02em;max-width:15ch;text-wrap:balance}
 h1.title .it{font-style:italic}
 h1.title .grad{background:linear-gradient(90deg,var(--o),var(--m) 50%,var(--v),var(--o));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 9s ease-in-out infinite}
@@ -71,7 +70,7 @@ h1.title .grad{background:linear-gradient(90deg,var(--o),var(--m) 50%,var(--v),v
 .ghost-btn:hover{color:var(--text);border-color:var(--text-3)}
 
 /* hero load choreography */
-.rise{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,0s)}
+.rise{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(1.9s + var(--d,0s))}
 @keyframes rise{to{opacity:1;transform:none}}
 
 .portrait{position:relative;justify-self:center;perspective:800px}
@@ -188,3 +187,18 @@ a.view:hover{color:var(--text)}
   .burger{display:block}
   .sec{padding:80px 0}
 }
+
+
+/* intro splash */
+#splash{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;animation:splashOut .85s cubic-bezier(.76,0,.24,1) 1.7s forwards}
+#splash::before{content:"";position:absolute;width:62vmin;height:62vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,.22),rgba(224,33,138,.12) 55%,transparent 72%);filter:blur(42px)}
+#splash .sname{position:relative;font-family:var(--serif);font-size:clamp(32px,6vw,62px);letter-spacing:.01em;color:var(--text);clip-path:inset(0 0 115% 0);animation:snameIn .9s cubic-bezier(.16,1,.3,1) .2s forwards}
+#splash .blob{position:relative;width:118px;height:118px;background:linear-gradient(135deg,var(--o),var(--m) 55%,var(--v));border-radius:60% 40% 55% 45%/55% 45% 60% 40%;filter:drop-shadow(0 0 34px rgba(224,33,138,.45));animation:morph 2.6s ease-in-out infinite,blobspin 7s linear infinite}
+#splash .blob::after{content:"";position:absolute;inset:14%;border-radius:inherit;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.35),transparent 55%)}
+#splash .sline{position:relative;height:2px;width:0;max-width:60vw;background:linear-gradient(90deg,var(--o),var(--m),var(--v));border-radius:2px;animation:slineIn 1.3s cubic-bezier(.16,1,.3,1) .35s forwards}
+@keyframes snameIn{to{clip-path:inset(0 0 -12% 0)}}
+@keyframes slineIn{to{width:260px}}
+@keyframes blobspin{to{transform:rotate(360deg)}}
+@keyframes morph{0%,100%{border-radius:60% 40% 55% 45%/55% 45% 60% 40%}33%{border-radius:40% 60% 45% 55%/45% 60% 40% 55%}66%{border-radius:50% 50% 35% 65%/60% 40% 55% 45%}}
+@keyframes splashOut{to{transform:translateY(-100%);visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
